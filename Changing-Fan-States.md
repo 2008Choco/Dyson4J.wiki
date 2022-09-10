@@ -116,7 +116,7 @@ public final class Main {
 After running the above snippet, you should see your fan turn on, be set to speed 5, and enable night mode. Much like how `FanState.MODE` required its own type, `FanMode`, the `FanState.SPEED` and `FanState.NIGHT_MODE` each required their own types, `FanSpeed` and `NightMode`. See below for a list of all required types per state.
 
 # Fan State Value Types
-|        FanState       |                                               ValueType                                                  |  Possible Values   |
+|        FanState       |                                               Value Type                                                 |  Possible Values   |
 | --------------------- | -------------------------------------------------------------------------------------------------------- | ------------------ |
 | `MODE`                | [FanMode](https://choco.wtf/javadocs/dyson4j/wtf/choco/dyson4j/setting/FanMode.html)                     | `ON`, `OFF`, `AUTO` |
 | `SPEED`               | [FanSpeed](https://choco.wtf/javadocs/dyson4j/wtf/choco/dyson4j/setting/FanSpeed.html)                   | `POWER_1`, `POWER_2`, ..., `POWER_10`, `AUTO`. See below |
