@@ -120,7 +120,7 @@ After running the above snippet, you should see your fan turn on, be set to spee
 | --------------------- | -------------------------------------------------------------------------------------------------------- | ------------------ |
 | `MODE`                | [FanMode](https://choco.wtf/javadocs/dyson4j/wtf/choco/dyson4j/setting/FanMode.html)                     | `ON`, `OFF`, `AUTO` |
 | `SPEED`               | [FanSpeed](https://choco.wtf/javadocs/dyson4j/wtf/choco/dyson4j/setting/FanSpeed.html)                   | `POWER_1`, `POWER_2`, ..., `POWER_10`, `AUTO`. See below |
-| `OSCILLATION`         | [Oscillation](https://choco.wtf/javadocs/dyson4j/wtf/choco/dyson4j/setting/Oscillation.html)             | `ON`, `OFF` |
+| `OSCILLATION`         | [FanOscillation](https://choco.wtf/javadocs/dyson4j/wtf/choco/dyson4j/setting/FanOscillation.html)       | `ON`, `OFF` |
 | `SLEEP_TIMER`         | [SleepTimer](https://choco.wtf/javadocs/dyson4j/wtf/choco/dyson4j/setting/SleepTimer.html)               | See below |
 | `MONITOR_AIR_QUALITY` | [AirQualityMonitor](https://choco.wtf/javadocs/dyson4j/wtf/choco/dyson4j/setting/AirQualityMonitor.html) | `ON`, `OFF` |
 | `RESET_FILTER_STATE`  | [ResetFilterState](https://choco.wtf/javadocs/dyson4j/wtf/choco/dyson4j/setting/ResetFilterState.html)   | `RESET`, `DO_NOTHING` |
