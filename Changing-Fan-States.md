@@ -11,49 +11,14 @@ Not all fans support every state defined by Dyson4J and whether or not your fan 
 ## `#setState(FanState<T>, T)`
 This method can be used to update a single state on a Dyson fan. It should be used when one, and only one, state needs updating at any given time. This method, like most others, requires a connection to the fan and is performed asynchronously with a returned `CompletableFuture`. The following snippet will turn the fan on.
 
-_(We're also going to clean up the code and make better use of the CompletableFuture API)_
+_(We're also going to clean up the code and make better use of the CompletableFuture API. Note however that we're removing exception handling and other unnecessary surrounding code for the sake of not repeating ourselves)_
 
 ```java
-public final class Main {
+DysonFan dysonFan = // ...
 
-    private static final String DEVICE_ADDRESS = "192.168.0.180";
-    private static final String USERNAME = "DYSON-XXX-XX-XXXXXXXX";
-    private static final String PASSWORD = "xxxxxxxxxx";
-
-    public static String main(String[] args) {
-        DysonFan dysonFan = new StandardDysonFan(
-            FanModel.DYSON_PURE_HOT_COOL_LINK_TOWER,
-            InetAddress.getByName(deviceAddress),
-            new DysonFanCredentials(username, password)
-        );
-
-        AtomicBoolean terminate = new AtomicBoolean(false);
-        System.out.println("Connecting!");
-
-        dysonFan.connect()
-            .thenApply(fan -> { // If successful, then print the message! Be sure to forward the "fan" instance though
-                System.out.println("Connected!");
-                return fan;
-            })
-            .thenCompose(fan -> fan.setState(FanState.MODE, FanMode.ON)) // Now that we're connected, we set the state
-            .thenAccept(fan -> System.out.println("Fan turned on!")) // If successful, then print the message!
-            .whenComplete((ignore, e) -> {
-                // If some error occurred along the way, we're going to have to print it
-                if (e != null) {
-                    e.printStackTrace();
-                }
-
-                // Then after EVERYTHING, inform the program to terminate
-                terminate.set(true);
-            });
-
-        while (!terminate.get());
-
-        dysonFan.disconnect().get();
-        System.out.println("Disconnected!");
-    }
-
-}
+dysonFan.connect()
+    .thenCompose(fan -> fan.setState(FanState.MODE, FanMode.ON)) // Now that we're connected, we set the state
+    .thenAccept(fan -> System.out.println("Fan turned on!")); // If successful, then print the message!
 ```
 
 After running the above snippet, you should see your fan turn on (or do nothing if it was already on). You'll notice we used `FanState.MODE` and `FanMode.ON`. The generic for `FanState.MODE` is a `FanMode` enum value and we can choose from either `ON`, `OFF`, or `AUTO` (again, support depends on the fan model). Every FanState has a different required value type.
@@ -64,55 +29,23 @@ You'll also notice that we've taken better advantage of Java's CompletableFuture
 This `setState()` method differs from the above slightly in that it takes a `Consumer` of a [`MultiStateChange`](https://choco.wtf/javadocs/dyson4j/wtf/choco/dyson4j/MultiStateChange.html), a type provided by Dyson4J to allow you to change multiple states at once using a method identical to the above detailed `setState()` method. Rather than creating a long chain of `setState(FanState<T>, T>)` calls and sending more messages than is necessary, this will hold all state changes locally and then dispatched in a single MQTT message to the fan. This is far more efficient and compact, and improves code execution time rather than waiting on each state change individually before updating the next. The snippet below will turn on the fan, set its power to 5, and enable night mode.
 
 ```java
-public final class Main {
+DysonFan dysonFan = // ...
 
-    private static final String DEVICE_ADDRESS = "192.168.0.180";
-    private static final String USERNAME = "DYSON-XXX-XX-XXXXXXXX";
-    private static final String PASSWORD = "xxxxxxxxxx";
-
-    public static String main(String[] args) {
-        DysonFan dysonFan = new StandardDysonFan(
-            FanModel.DYSON_PURE_HOT_COOL_LINK_TOWER,
-            InetAddress.getByName(deviceAddress),
-            new DysonFanCredentials(username, password)
-        );
-
-        AtomicBoolean terminate = new AtomicBoolean(false);
-        System.out.println("Connecting!");
-
-        dysonFan.connect()
-            .thenApply(fan -> {
-                System.out.println("Connected!");
-                return fan;
-            })
-            .thenCompose(fan -> fan.setState(change -> change // Notice we're using a Consumer here
-                    /*
-                     * (don't be fooled by the formatting; this just looks easiest to read)
-                     *
-                     * The MultiStateChange#setState() method is identical to the DysonFan#setState() method.
-                     * We can call it as many times as we'd like so long as we're in the scope of Consumer.
-                     */
-                    .setState(FanState.MODE, FanMode.ON)
-                    .setState(FanState.SPEED, FanSpeed.POWER_5)
-                    .setState(FanState.NIGHT_MODE, NightMode.ON)
-            ))
-            .thenAccept(fan -> System.out.println("Fan states changed!"))
-            .whenComplete((ignore, e) -> {
-                if (e != null) {
-                    e.printStackTrace();
-                }
-
-                terminate.set(true);
-            });
-
-        while (!terminate.get());
-
-        dysonFan.disconnect().get();
-        System.out.println("Disconnected!");
-    }
-
-}
+dysonFan.connect()
+    .thenCompose(fan -> fan.setState(change -> change // Notice we're using a Consumer here
+            /*
+             * (don't be fooled by the formatting; this just looks easiest to read)
+             *
+             * The MultiStateChange#setState() method is identical to the DysonFan#setState() method.
+             * We can call it as many times as we'd like so long as we're in the scope of Consumer.
+             */
+             .setState(FanState.MODE, FanMode.ON)
+             .setState(FanState.SPEED, FanSpeed.POWER_5)
+             .setState(FanState.NIGHT_MODE, NightMode.ON)
+    ))
+    .thenAccept(fan -> System.out.println("Fan states changed!")); // If successful, then print the message!
 ```
+
 After running the above snippet, you should see your fan turn on, be set to speed 5, and enable night mode. Much like how `FanState.MODE` required its own type, `FanMode`, the `FanState.SPEED` and `FanState.NIGHT_MODE` each required their own types, `FanSpeed` and `NightMode`. See below for a list of all required types per state.
 
 # Fan State Value Types
