@@ -1,4 +1,3 @@
-# Getting Started
 Dyson4J takes a simple approach to creating and connecting to a Dyson fan through the use of the [DysonFan](https://choco.wtf/javadocs/dyson4j/wtf/choco/dyson4j/DysonFan.html) interface and [StandardDysonFan](https://choco.wtf/javadocs/dyson4j/wtf/choco/dyson4j/StandardDysonFan.html) implementation. Before creating an instance, you must get the local network IP address, username, and wifi password of the fan to which you wish to connect. You will also need to know the product code. The latter three values can be found on the front sticker of your Dyson fan as identified below.
 
 ![Dyson fan sticker with credentials](https://user-images.githubusercontent.com/10508906/189465706-31532c7d-1d47-4244-924f-c718bd65f451.png)
