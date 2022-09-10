@@ -392,6 +392,40 @@ This message is sent by the MQTT server (the fan) when the `REQUEST-CURRENT-STAT
 }
 ```
 
+Additional values in the root object are described as follows:
+
+<table>
+<thead>
+  <tr>
+    <th>Name</th>
+    <th>Key</th>
+    <th>Possible Values</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>???</td>
+    <td>mode-reason</td>
+    <td>???</td>
+  </tr>
+  <tr>
+    <td>???</td>
+    <td>state-reason</td>
+    <td>???</td>
+  </tr>
+  <tr>
+    <td>???</td>
+    <td>dial</td>
+    <td>???</td>
+  </tr>
+  <tr>
+    <td>???</td>
+    <td>rssi</td>
+    <td>???</td>
+  </tr>
+</tbody>
+</table>
+
 Most values under `product-state` are covered under the known values table declared above under `STATE-SET`, but other states not yet described are as follows:
 
 <table>
